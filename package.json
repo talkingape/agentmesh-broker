@@ -1,0 +1,11 @@
+{
+  "name": "open-agentic-web-hub",
+  "version": "1.0.0",
+  "description": "AgentMesh Broker — Cost-Aware Open Agentic Web Hub for the Open Agentic Web Challenge",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/agent_runtime.test.mjs"
+  }
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentMesh Broker — Cost-Aware Open Agentic Web Hub</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="eyebrow">OPEN AGENTIC WEB CHALLENGE · NANDA AGENTFACTS + x402</div>
+        <h1>AgentMesh Broker</h1>
+        <p class="subtitle">
+          Zero-backend, GitHub-Pages-ready multi-agent hub verifying cryptographic
+          <code>AgentFacts</code> with browser WebCrypto Ed25519, optimizing OpenRouter token cost,
+          and emitting dual-chain x402 USDC payment receipts.
+        </p>
+      </div>
+      <div class="badges" aria-label="Runtime status badges">
+        <span id="badge-manifest" class="badge badge-neutral">agent-network.json: Loading…</span>
+        <span id="badge-crypto" class="badge badge-neutral">WebCrypto Ed25519: Checking…</span>
+        <span id="badge-catalog" class="badge badge-neutral">OpenRouter Catalog: Ready</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls-panel">
+        <div class="panel-header">
+          <h2>1. Task Planner &amp; Runtime Configuration</h2>
+          <div class="btn-row">
+            <button id="btn-run-workflow" class="btn btn-primary" type="button">
+              Run 5-Stage AgentMesh Pipeline
+            </button>
+            <button id="btn-reverify" class="btn btn-secondary" type="button">
+              Re-Verify All AgentFacts
+            </button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>Task Preset</span>
+            <select id="task-preset">
+              <option value="code-audit">Codebase Security Audit &amp; Patch Synthesis (8k in / 2k out)</option>
+              <option value="gateway-triage">Multi-Gateway SLA Triage &amp; Log Summarization (16k in / 4k out)</option>
+              <option value="batch-doc">Long-Context Spec Extraction (32k in / 2k out)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Minimum Context Window</span>
+            <select id="min-context">
+              <option value="128000" selected>128,000 tokens (128k)</option>
+              <option value="256000">256,000 tokens (256k)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Input Tokens / Call</span>
+            <input id="input-tokens" type="number" min="100" step="500" value="8000" />
+          </label>
+
+          <label class="field">
+            <span>Output Tokens / Call</span>
+            <input id="output-tokens" type="number" min="50" step="250" value="2000" />
+          </label>
+
+          <label class="field">
+            <span>Baseline Flagship Benchmark</span>
+            <select id="baseline-model">
+              <option value="anthropic/claude-sonnet-4.5" selected>anthropic/claude-sonnet-4.5</option>
+              <option value="openai/gpt-4.1">openai/gpt-4.1</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>x402 Settlement Recipient (Self-Custody EVM 0x…)</span>
+            <input
+              id="x402-recipient"
+              type="text"
+              value="0x13523bEBaf8d054beB8470911F5A6d5275E7E60a"
+              spellcheck="false"
+            />
+          </label>
+        </div>
+
+        <div class="toggles-row">
+          <label class="toggle">
+            <input id="allow-free-tier" type="checkbox" checked />
+            <span>Allow verified $0 text-capable <code>:free</code> models as Stage 1 primary</span>
+          </label>
+          <label class="toggle">
+            <input id="use-live-openrouter" type="checkbox" checked />
+            <span>Fetch live <code>openrouter.ai/api/v1/models</code> in browser (auto-fallback offline)</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel agents-panel">
+        <div class="panel-header">
+          <h2>2. NANDA AgentFacts Discovery &amp; Zero-Trust Verification</h2>
+          <div class="btn-row">
+            <button id="btn-tamper" class="btn btn-danger" type="button">
+              Simulate MITM Tamper Attack
+            </button>
+            <button id="btn-restore" class="btn btn-secondary" type="button">
+              Restore Authentic AgentFacts
+            </button>
+          </div>
+        </div>
+        <p class="panel-note">
+          Each agent publishes a signed JSON-LD document in <code>./public/agents/*.agentfacts.json</code>.
+          Modifying pricing, capabilities, or operator metadata without the agent's private Ed25519 key
+          immediately triggers WebCrypto verification failure and halts orchestration before execution.
+        </p>
+        <div id="agent-cards" class="cards-grid"></div>
+      </section>
+
+      <section class="panel pipeline-panel">
+        <div class="panel-header">
+          <h2>3. Multi-Agent Pipeline Execution &amp; Cost Savings</h2>
+          <div class="btn-row">
+            <button id="btn-export-network" class="btn btn-secondary" type="button">
+              Export agent-network.json
+            </button>
+            <button id="btn-export-receipt" class="btn btn-secondary" type="button">
+              Export x402 Receipt JSON
+            </button>
+          </div>
+        </div>
+
+        <div id="pipeline-steps" class="steps-row"></div>
+
+        <div class="results-split">
+          <div class="subcard">
+            <h3>Cost-Optimal Route &amp; 3-Tier Fallback Chain</h3>
+            <div id="cost-summary" class="cost-metrics"></div>
+            <div id="fallback-chain" class="fallback-list"></div>
+          </div>
+
+          <div class="subcard">
+            <h3>Dual-Chain x402 Challenge &amp; Signed Audit Receipt</h3>
+            <p class="panel-note">
+              Protocol challenge only (<code>settlementMode: "x402-protocol-challenge-only"</code>).
+              No private keys or fake on-chain broadcasts are performed in browser.
+            </p>
+            <pre id="receipt-preview" class="code-box">Run the pipeline to generate a signed Ed25519 audit receipt and dual-chain x402 USDC challenge.</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>AgentMesh Broker · Static Browser Hub (`public/.well-known/agent-network.json`)</span>
+      <span>X Layer (`eip155:196`) + Base (`eip155:8453`) USDC · Zero Backend Dependencies</span>
+    </footer>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

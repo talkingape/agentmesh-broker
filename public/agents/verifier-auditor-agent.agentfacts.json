@@ -1,0 +1,64 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://projectnanda.org/contexts/agentfacts/v1"
+  ],
+  "schemaVersion": "1.0.0",
+  "id": "urn:nanda:agent:verifier-auditor-agent",
+  "agentId": "verifier-auditor-agent",
+  "name": "NANDA AgentFacts Trust & x402 Auditor",
+  "role": "trust-and-receipt-auditor",
+  "description": "Validates canonical AgentFacts Ed25519 signatures, blocks MITM tampering, and issues signed audit receipts with dual-chain x402 challenges.",
+  "operator": {
+    "name": "AgentMesh Broker Collective",
+    "handle": "talkingape",
+    "contact": "https://github.com/talkingape"
+  },
+  "endpoint": {
+    "protocol": "browser-esm+webcrypto",
+    "url": "./public/agents/verifier-auditor-agent.agentfacts.json",
+    "transport": "in-browser-webcrypto"
+  },
+  "capabilities": [
+    "ed25519-agentfacts-verification",
+    "mitm-tamper-interception",
+    "x402-dual-chain-receipt",
+    "audit-trail-signing"
+  ],
+  "sla": {
+    "availabilityTargetPct": 99.99,
+    "maxLatencyMs": 50,
+    "deterministicFallback": true,
+    "statelessExecution": true
+  },
+  "pricing": {
+    "protocol": "x402-v2",
+    "currency": "USDC",
+    "amountUsdc": "0.01",
+    "unit": "per-audit-receipt",
+    "recipient": "0x13523bEBaf8d054beB8470911F5A6d5275E7E60a",
+    "acceptedChains": [
+      "eip155:196",
+      "eip155:8453"
+    ]
+  },
+  "publicKeyJwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "YBV6nDTeAgmAL_jIC2won_aihWffbD4RR82srndpY6A",
+    "alg": "Ed25519",
+    "ext": true,
+    "key_ops": [
+      "verify"
+    ]
+  },
+  "proof": {
+    "type": "Ed25519CanonicalJson2025",
+    "alg": "Ed25519",
+    "created": "2026-12-05T15:30:00.000Z",
+    "verificationMethod": "urn:nanda:agent:verifier-auditor-agent#key-1",
+    "canonicalization": "RFC8785-sorted-keys-utf8",
+    "payloadSha256": "53c00bebc311d969a3150dcc0e92a188fed98f39d5ae90a9f8bc0c368c536a39",
+    "signatureValue": "-bfWdsaJDV0YHyBWnDa9G5sVcp6eULcTtz6FkmZwXEHoH1NP531e98G_9_djt5UTLKJAVbACR_xfakfGNt7QCA"
+  }
+}

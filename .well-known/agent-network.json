@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocol": "open-agentic-web/v1",
+  "networkId": "agentmesh-broker-cost-aware-hub",
+  "name": "AgentMesh Broker — Cost-Aware Open Agentic Web Hub",
+  "description": "Static browser-first NANDA AgentFacts trust verification, OpenRouter cost-optimal multi-agent routing, and dual-chain x402 USDC settlement hub.",
+  "homepage": "./index.html",
+  "wellKnownPath": "./public/.well-known/agent-network.json",
+  "llmRouterCompatibility": "mozilla-otari-and-openrouter-v1",
+  "updatedAt": "2026-12-05T15:30:00.000Z",
+  "settlement": {
+    "protocol": "x402",
+    "version": "2",
+    "recipient": "0x13523bEBaf8d054beB8470911F5A6d5275E7E60a",
+    "walletNotice": "Self-custody EVM wallet only (OKX Web3); no private keys stored or transmitted in browser.",
+    "chains": [
+      {
+        "name": "xlayer-mainnet",
+        "chainId": "eip155:196",
+        "currency": "USDC",
+        "assetContract": "0x74b7f16337b8972027f6196a17a631ac6de26d22",
+        "priority": 1
+      },
+      {
+        "name": "base-mainnet",
+        "chainId": "eip155:8453",
+        "currency": "USDC",
+        "assetContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "priority": 2
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agentId": "cost-router-agent",
+      "name": "Cost-Optimal Model Router Agent",
+      "role": "planner-cost-router",
+      "agentFactsUrl": "./public/agents/cost-router-agent.agentfacts.json",
+      "capabilities": [
+        "openrouter-catalog-scan",
+        "cost-optimal-route-synthesis",
+        "fallback-chain-generation",
+        "token-savings-telemetry"
+      ],
+      "publicKeyThumbprintSha256": "45a78bfb16b2de5f",
+      "rateUsdc": "0.01",
+      "slaMaxLatencyMs": 350
+    },
+    {
+      "agentId": "gateway-probe-agent",
+      "name": "OpenAI Gateway SLA Probe Agent",
+      "role": "gateway-health-probe",
+      "agentFactsUrl": "./public/agents/gateway-probe-agent.agentfacts.json",
+      "capabilities": [
+        "gateway-v1-models-probe",
+        "latency-sla-attestation",
+        "zero-secret-header-sanitization",
+        "gateway-compatibility-check"
+      ],
+      "publicKeyThumbprintSha256": "38181e00fae39956",
+      "rateUsdc": "0.005",
+      "slaMaxLatencyMs": 800
+    },
+    {
+      "agentId": "verifier-auditor-agent",
+      "name": "NANDA AgentFacts Trust & x402 Auditor",
+      "role": "trust-and-receipt-auditor",
+      "agentFactsUrl": "./public/agents/verifier-auditor-agent.agentfacts.json",
+      "capabilities": [
+        "ed25519-agentfacts-verification",
+        "mitm-tamper-interception",
+        "x402-dual-chain-receipt",
+        "audit-trail-signing"
+      ],
+      "publicKeyThumbprintSha256": "f382d04aa17ab1a4",
+      "rateUsdc": "0.01",
+      "slaMaxLatencyMs": 50
+    }
+  ]
+}

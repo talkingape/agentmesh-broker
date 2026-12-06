@@ -1,0 +1,64 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://projectnanda.org/contexts/agentfacts/v1"
+  ],
+  "schemaVersion": "1.0.0",
+  "id": "urn:nanda:agent:gateway-probe-agent",
+  "agentId": "gateway-probe-agent",
+  "name": "OpenAI Gateway SLA Probe Agent",
+  "role": "gateway-health-probe",
+  "description": "Performs zero-credential-leak health & latency checks on sub2api, new-api, and LiteLLM /v1/models endpoints.",
+  "operator": {
+    "name": "AgentMesh Broker Collective",
+    "handle": "talkingape",
+    "contact": "https://github.com/talkingape"
+  },
+  "endpoint": {
+    "protocol": "browser-esm+http-readonly",
+    "url": "./public/agents/gateway-probe-agent.agentfacts.json",
+    "transport": "in-browser-fetch"
+  },
+  "capabilities": [
+    "gateway-v1-models-probe",
+    "latency-sla-attestation",
+    "zero-secret-header-sanitization",
+    "gateway-compatibility-check"
+  ],
+  "sla": {
+    "availabilityTargetPct": 99.5,
+    "maxLatencyMs": 800,
+    "deterministicFallback": true,
+    "statelessExecution": true
+  },
+  "pricing": {
+    "protocol": "x402-v2",
+    "currency": "USDC",
+    "amountUsdc": "0.005",
+    "unit": "per-gateway-probe",
+    "recipient": "0x13523bEBaf8d054beB8470911F5A6d5275E7E60a",
+    "acceptedChains": [
+      "eip155:196",
+      "eip155:8453"
+    ]
+  },
+  "publicKeyJwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "PqUyhBEfJlSXvfQCx9vhwXxlknbGS53SwWmUNIIMWVk",
+    "alg": "Ed25519",
+    "ext": true,
+    "key_ops": [
+      "verify"
+    ]
+  },
+  "proof": {
+    "type": "Ed25519CanonicalJson2025",
+    "alg": "Ed25519",
+    "created": "2026-12-05T15:30:00.000Z",
+    "verificationMethod": "urn:nanda:agent:gateway-probe-agent#key-1",
+    "canonicalization": "RFC8785-sorted-keys-utf8",
+    "payloadSha256": "063c2328e720781baef87842ca54ae31895129c91e4b1d3e5fd7ae43f912eefd",
+    "signatureValue": "gJPr8QtNhRmxB7mYfLbSf3r_TWB4Wis6HBJoR3U3nv6ZmHUJRdhN1pgpF9Ayfw2y3TV6Gint03MtXt7m-CXUCw"
+  }
+}
